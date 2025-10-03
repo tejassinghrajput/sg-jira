@@ -8,11 +8,31 @@ interface KanbanBoardProps {
   tickets: Ticket[];
   users: User[];
   onTicketClick: (ticket: Ticket) => void;
+  canViewTickets: boolean;
+  canCreateTickets: boolean;
+  canUpdateStatus: boolean;
 }
 
 const STATUSES: TicketStatus[] = ['To Do', 'In Progress', 'In QA', 'Done'];
 
-export function KanbanBoard({ tickets, users, onTicketClick }: KanbanBoardProps) {
+export function KanbanBoard({ 
+  tickets, 
+  users, 
+  onTicketClick, 
+  canViewTickets, 
+  canCreateTickets, 
+  canUpdateStatus 
+}: KanbanBoardProps) {
+  if (!canViewTickets) {
+    return (
+      <div className="flex-1 flex items-center justify-center">
+        <div className="text-center text-muted-foreground">
+          <p>You don't have permission to view tickets.</p>
+        </div>
+      </div>
+    );
+  }
+
   const ticketsByStatus = STATUSES.reduce((acc, status) => {
     acc[status] = tickets.filter(ticket => ticket.status === status);
     return acc;
@@ -22,7 +42,12 @@ export function KanbanBoard({ tickets, users, onTicketClick }: KanbanBoardProps)
     <div className="flex-1 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 h-full min-h-0">
       {STATUSES.map(status => (
         <div key={status} className="flex flex-col bg-muted/50 rounded-lg h-full">
-          <h2 className="p-4 text-lg font-semibold border-b">{status} ({ticketsByStatus[status].length})</h2>
+          <h2 className="p-4 text-lg font-semibold border-b">
+            {status} ({ticketsByStatus[status].length})
+            {canUpdateStatus && (
+              <span className="ml-2 text-xs text-muted-foreground">(Draggable)</span>
+            )}
+          </h2>
           <ScrollArea className="flex-1">
             <div className="space-y-4 p-4">
               {ticketsByStatus[status].map(ticket => (
@@ -31,6 +56,8 @@ export function KanbanBoard({ tickets, users, onTicketClick }: KanbanBoardProps)
                   ticket={ticket}
                   user={users.find(u => u.id === ticket.assigneeId)}
                   onClick={() => onTicketClick(ticket)}
+                  canView={canViewTickets}
+                  canUpdate={canUpdateStatus}
                 />
               ))}
               {ticketsByStatus[status].length === 0 && (

@@ -1,10 +1,9 @@
-
 [
   {
     "id": 1,
     "name": "Admin User",
     "email": "admin@shiglobal.com",
-    "password": "password123",
+    "password": "$2a$10$fnsQhr8k/9Fl9Vyw6k2FDOO5DLDFOKmrDQ9/KI7.vLO1wetq.HAnC",
     "role": "Administrator",
     "avatar": "https://i.pravatar.cc/150?u=admin",
     "permissions": [
@@ -28,7 +27,7 @@
     "id": 2,
     "name": "Alice Manager",
     "email": "alice@shiglobal.com",
-    "password": "password123",
+    "password": "$2a$10$LHZ4Q7vHFXf9LCmcJlMx1uh8cA9ArtvRaB6OeDHK6ht713tUGT.96",
     "role": "Project Manager",
     "avatar": "https://i.pravatar.cc/150?u=alice",
     "permissions": [
@@ -45,7 +44,7 @@
     "id": 3,
     "name": "Bob Tester",
     "email": "bob@shiglobal.com",
-    "password": "password123",
+    "password": "$2a$10$d.q.qrLxsl0DLRSQpVBjaex05KD6X23XuvLnRiSmjUGXfVLembcLm",
     "role": "Tester",
     "avatar": "https://i.pravatar.cc/150?u=bob",
     "permissions": [
@@ -61,7 +60,7 @@
     "id": 4,
     "name": "Charlie Dev",
     "email": "charlie@shiglobal.com",
-    "password": "password123",
+    "password": "$2a$10$q89sAZV25ifbnZrzxFx42edSeAL3lsSe79UOI9.dzng21fsMm5IsC",
     "role": "Developer",
     "avatar": "https://i.pravatar.cc/150?u=charlie",
     "permissions": [

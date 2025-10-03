@@ -7,9 +7,9 @@ import { ProjectManagementTab } from '@/components/admin/project-management-tab'
 import { ShieldAlert } from 'lucide-react';
 
 export default function AdminPage() {
-  const { currentUser } = useAuth();
+  const { hasPermission } = useAuth();
 
-  if (currentUser?.role !== 'Administrator') {
+  if (!hasPermission('admin:view')) {
     return (
       <div className="flex flex-col items-center justify-center h-full text-center">
         <ShieldAlert className="w-16 h-16 text-destructive mb-4" />

@@ -1,11 +1,7 @@
 import { users } from '@/lib/data';
 import { apiResponse } from '@/lib/api-response';
 import bcrypt from 'bcryptjs';
-import jwt from 'jsonwebtoken';
-import { cookies } from 'next/headers';
-
-const JWT_SECRET = process.env.JWT_SECRET || 'your-super-secret-key';
-const JWT_EXPIRES_IN = '1d';
+import { generateToken } from '@/lib/jwt';
 
 export async function POST(req: Request) {
   try {
@@ -26,22 +22,15 @@ export async function POST(req: Request) {
       return apiResponse(401, 'Invalid credentials.');
     }
     
-    const tokenPayload = {
-      userId: user.id,
-      role: user.role,
-      permissions: user.permissions,
-    };
+    const token = generateToken(user);
 
-    const token = jwt.sign(tokenPayload, JWT_SECRET, { expiresIn: JWT_EXPIRES_IN });
-
-    cookies().set('token', token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      path: '/',
-      maxAge: 60 * 60 * 24, // 1 day
+    // Remove password from user data before sending
+    const { password: _, ...userWithoutPassword } = user;
+    
+    return apiResponse(200, 'Login successful.', { 
+      token,
+      user: userWithoutPassword 
     });
-
-    return apiResponse(200, 'Login successful.', { token });
 
   } catch (error) {
     console.error(error);

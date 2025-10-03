@@ -1,27 +1,21 @@
 import { users } from '@/lib/data';
 import { apiResponse } from '@/lib/api-response';
-import jwt from 'jsonwebtoken';
-import { cookies } from 'next/headers';
-
-const JWT_SECRET = process.env.JWT_SECRET || 'your-super-secret-key';
+import { verifyToken, getTokenFromRequest } from '@/lib/jwt';
 
 export async function GET(req: Request) {
   try {
-    const cookieStore = cookies();
-    const token = cookieStore.get('token')?.value;
+    const token = getTokenFromRequest(req);
 
     if (!token) {
         return apiResponse(401, 'Authentication required.');
     }
 
-    let decoded: any;
-    try {
-        decoded = jwt.verify(token, JWT_SECRET);
-    } catch (e) {
+    const payload = verifyToken(token);
+    if (!payload) {
         return apiResponse(401, 'Invalid or expired token.');
     }
 
-    const user = users.find(u => u.id === decoded.userId);
+    const user = users.find(u => u.id === payload.userId);
 
     if (!user) {
         return apiResponse(404, 'User not found.');
