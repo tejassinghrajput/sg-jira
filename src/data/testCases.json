@@ -1,0 +1,5 @@
+[
+  {"id": 1, "ticketId": 1, "title": "Test with positive adjustment value", "steps": "1. Login as vendor. 2. Adjust price by +10%.", "expectedResult": "Price updates correctly.", "status": "Passed"},
+  {"id": 2, "ticketId": 1, "title": "Test with negative adjustment value", "steps": "1. Login as vendor. 2. Adjust price by -5%.", "expectedResult": "Price updates correctly.", "status": "Failed"},
+  {"id": 3, "ticketId": 1, "title": "Test with zero adjustment", "steps": "1. Login as vendor. 2. Adjust price by 0.", "expectedResult": "Price remains unchanged.", "status": "Pending"}
+]

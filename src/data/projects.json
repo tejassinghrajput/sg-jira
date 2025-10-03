@@ -1,0 +1,14 @@
+[
+  {
+    "id": 101,
+    "name": "Vendor & Admin Portal",
+    "jiraProjectKey": "VEN",
+    "assignedUsers": [1, 2, 3, 4]
+  },
+  {
+    "id": 102,
+    "name": "Logistics Platform",
+    "jiraProjectKey": "LOG",
+    "assignedUsers": [1, 2]
+  }
+]

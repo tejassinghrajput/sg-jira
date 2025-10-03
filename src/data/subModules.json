@@ -1,0 +1,5 @@
+[
+  {"id": 301, "name": "Price Adjustment", "moduleId": 201},
+  {"id": 302, "name": "Bulk Orders", "moduleId": 201},
+  {"id": 303, "name": "Master Bagging", "moduleId": 202}
+]

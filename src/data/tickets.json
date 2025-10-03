@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1, "jiraKey": "VEN-123", "title": "Implement new price adjustment logic for VIP vendors", "description": "Detailed description of the new logic...", "status": "In QA", "type": "Story", "assigneeId": 4, "projectId": 101, "moduleId": 201, "subModuleId": 301, "linkedTickets": ["VEN-125"]
+  },
+  {
+    "id": 2, "jiraKey": "VEN-124", "title": "UI for master bagging is misaligned on mobile", "description": "The main container overflows...", "status": "In Progress", "type": "Bug", "assigneeId": 4, "projectId": 101, "moduleId": 202, "subModuleId": 303, "linkedTickets": []
+  },
+  {
+    "id": 3, "jiraKey": "VEN-125", "title": "API endpoint for price adjustment returns 500 error", "description": "When a negative value is passed...", "status": "To Do", "type": "Bug", "assigneeId": 4, "projectId": 101, "moduleId": 201, "subModuleId": 301, "linkedTickets": []
+  },
+  {
+    "id": 4, "jiraKey": "LOG-101", "title": "Design warehouse inventory dashboard", "description": "Create mockups for the new dashboard...", "status": "Done", "type": "Story", "assigneeId": 2, "projectId": 102, "moduleId": 203, "subModuleId": null, "linkedTickets": []
+  }
+]

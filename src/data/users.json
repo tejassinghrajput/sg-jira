@@ -1,0 +1,72 @@
+
+[
+  {
+    "id": 1,
+    "name": "Admin User",
+    "email": "admin@shiglobal.com",
+    "password": "password123",
+    "role": "Administrator",
+    "avatar": "https://i.pravatar.cc/150?u=admin",
+    "permissions": [
+      "admin:view",
+      "admin:user:update-role",
+      "admin:user:delete",
+      "dashboard:view",
+      "ticket:view",
+      "ticket:create",
+      "ticket:update:status",
+      "ticket:update:details",
+      "ticket:update:assignee",
+      "testcase:view",
+      "testcase:create",
+      "testcase:update",
+      "testcase:delete",
+      "bug:create"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Alice Manager",
+    "email": "alice@shiglobal.com",
+    "password": "password123",
+    "role": "Project Manager",
+    "avatar": "https://i.pravatar.cc/150?u=alice",
+    "permissions": [
+      "dashboard:view",
+      "ticket:view",
+      "ticket:create",
+      "ticket:update:status",
+      "ticket:update:details",
+      "ticket:update:assignee",
+      "testcase:view"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Bob Tester",
+    "email": "bob@shiglobal.com",
+    "password": "password123",
+    "role": "Tester",
+    "avatar": "https://i.pravatar.cc/150?u=bob",
+    "permissions": [
+      "ticket:view",
+      "testcase:view",
+      "testcase:create",
+      "testcase:update",
+      "testcase:delete",
+      "bug:create"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Charlie Dev",
+    "email": "charlie@shiglobal.com",
+    "password": "password123",
+    "role": "Developer",
+    "avatar": "https://i.pravatar.cc/150?u=charlie",
+    "permissions": [
+      "ticket:view",
+      "testcase:view"
+    ]
+  }
+]
